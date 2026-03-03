@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make It Make Sense</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #FAF6F0;
+            --bg-card: #FFFFFF;
+            --text: #1A1714;
+            --text-muted: #6B6560;
+            --accent: #C7372F;
+            --accent-hover: #A52D26;
+            --rule: #D6CFC7;
+            --tag-bg: #F0EBE4;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* === NAV === */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.25rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(250, 246, 240, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        nav.scrolled {
+            border-bottom-color: var(--rule);
+        }
+
+        nav .logo {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.35rem;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        nav .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            transition: color 0.25s ease;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--text);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* === HERO === */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 8rem 3rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .hero-overline {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s ease 0.2s forwards;
+        }
+
+        .hero h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(3.5rem, 8vw, 7.5rem);
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease 0.4s forwards;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--accent);
+            position: relative;
+        }
+
+        .hero h1 em::after {
+            content: '';
+            position: absolute;
+            bottom: 0.08em;
+            left: -0.02em;
+            right: -0.02em;
+            height: 0.08em;
+            background: var(--accent);
+            opacity: 0.3;
+            border-radius: 2px;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 520px;
+            line-height: 1.7;
+            font-weight: 300;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease 0.6s forwards;
+        }
+
+        .hero-cta {
+            margin-top: 2.5rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease 0.8s forwards;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 0.85rem 2rem;
+            background: var(--text);
+            color: var(--bg);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            border-radius: 2px;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .btn-ghost {
+            display: inline-block;
+            padding: 0.85rem 2rem;
+            background: transparent;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            border: 1px solid var(--rule);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--text);
+            color: var(--text);
+        }
+
+        .hero-decoration {
+            position: absolute;
+            top: 12%;
+            right: 0;
+            width: 320px;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(199, 55, 47, 0.06), rgba(199, 55, 47, 0.02));
+            border-radius: 0 0 0 60%;
+            z-index: -1;
+            animation: breathe 8s ease-in-out infinite;
+        }
+
+        /* === DIVIDER === */
+        .section-divider {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+
+        .section-divider hr {
+            border: none;
+            height: 1px;
+            background: var(--rule);
+        }
+
+        /* === LATEST SECTION === */
+        .latest {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 3rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.1rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+        }
+
+        .section-header a {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.25s ease;
+        }
+
+        .section-header a:hover {
+            opacity: 0.7;
+        }
+
+        /* === POST GRID === */
+        .post-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 2rem;
+        }
+
+        .post-card {
+            background: var(--bg-card);
+            border: 1px solid var(--rule);
+            border-radius: 3px;
+            padding: 2.5rem;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .post-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(26, 23, 20, 0.08);
+            border-color: transparent;
+        }
+
+        .post-card.featured {
+            grid-row: span 2;
+            padding: 3rem;
+        }
+
+        .post-tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            font-weight: 500;
+            background: rgba(199, 55, 47, 0.07);
+            padding: 0.3rem 0.7rem;
+            border-radius: 2px;
+            display: inline-block;
+            width: fit-content;
+            margin-bottom: 1.25rem;
+        }
+
+        .post-card h3 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.75rem;
+            font-weight: 400;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            margin-bottom: 1rem;
+            transition: color 0.25s ease;
+        }
+
+        .post-card.featured h3 {
+            font-size: 2.4rem;
+            line-height: 1.15;
+        }
+
+        .post-card:hover h3 {
+            color: var(--accent);
+        }
+
+        .post-excerpt {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-weight: 300;
+            flex-grow: 1;
+        }
+
+        .post-card.featured .post-excerpt {
+            font-size: 1.05rem;
+        }
+
+        .post-meta {
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--rule);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            letter-spacing: 0.02em;
+        }
+
+        .post-meta .read-time {
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 0.7rem;
+        }
+
+        /* === MORE POSTS === */
+        .more-posts {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 3rem 5rem;
+        }
+
+        .post-list-item {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 2rem;
+            align-items: baseline;
+            padding: 1.75rem 0;
+            border-bottom: 1px solid var(--rule);
+            text-decoration: none;
+            color: inherit;
+            transition: padding-left 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .post-list-item:first-child {
+            border-top: 1px solid var(--rule);
+        }
+
+        .post-list-item:hover {
+            padding-left: 1rem;
+        }
+
+        .post-list-item .post-number {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2rem;
+            color: var(--rule);
+            min-width: 3rem;
+            transition: color 0.3s ease;
+        }
+
+        .post-list-item:hover .post-number {
+            color: var(--accent);
+        }
+
+        .post-list-item h4 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.35rem;
+            font-weight: 400;
+            line-height: 1.3;
+        }
+
+        .post-list-item .post-list-date {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+        }
+
+        /* === SUBSCRIBE === */
+        .subscribe {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 3rem;
+        }
+
+        .subscribe-inner {
+            background: var(--text);
+            color: var(--bg);
+            padding: 4rem;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subscribe-inner::before {
+            content: '"';
+            font-family: 'Instrument Serif', serif;
+            font-size: 20rem;
+            position: absolute;
+            top: -3rem;
+            right: 2rem;
+            color: rgba(250, 246, 240, 0.04);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .subscribe-text h3 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 0.75rem;
+        }
+
+        .subscribe-text p {
+            font-size: 0.95rem;
+            opacity: 0.6;
+            font-weight: 300;
+        }
+
+        .subscribe-form {
+            display: flex;
+            gap: 0;
+            flex-shrink: 0;
+        }
+
+        .subscribe-form input {
+            padding: 0.9rem 1.25rem;
+            border: 1px solid rgba(250, 246, 240, 0.2);
+            background: rgba(250, 246, 240, 0.07);
+            color: var(--bg);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.85rem;
+            width: 260px;
+            border-radius: 2px 0 0 2px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .subscribe-form input::placeholder {
+            color: rgba(250, 246, 240, 0.35);
+        }
+
+        .subscribe-form input:focus {
+            border-color: var(--accent);
+        }
+
+        .subscribe-form button {
+            padding: 0.9rem 1.5rem;
+            background: var(--accent);
+            color: var(--bg);
+            border: 1px solid var(--accent);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            border-radius: 0 2px 2px 0;
+            transition: background 0.3s ease;
+        }
+
+        .subscribe-form button:hover {
+            background: var(--accent-hover);
+        }
+
+        /* === FOOTER === */
+        footer {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem;
+            border-top: 1px solid var(--rule);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer .footer-left {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.1rem;
+        }
+
+        footer .footer-left span {
+            color: var(--accent);
+        }
+
+        footer .footer-right {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            display: flex;
+            gap: 2rem;
+        }
+
+        footer .footer-right a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.25s ease;
+        }
+
+        footer .footer-right a:hover {
+            color: var(--text);
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .reveal {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            nav ul {
+                gap: 1.25rem;
+            }
+
+            .hero {
+                padding: 7rem 1.5rem 3rem;
+            }
+
+            .hero-decoration {
+                width: 200px;
+                height: 250px;
+            }
+
+            .section-divider,
+            .latest,
+            .more-posts,
+            .subscribe {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+
+            .post-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .post-card.featured {
+                grid-row: span 1;
+            }
+
+            .post-list-item {
+                grid-template-columns: auto 1fr;
+                gap: 1rem;
+            }
+
+            .post-list-item .post-list-date {
+                display: none;
+            }
+
+            .subscribe-inner {
+                flex-direction: column;
+                padding: 2.5rem 2rem;
+                text-align: center;
+            }
+
+            .subscribe-form {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .subscribe-form input {
+                width: 100%;
+                border-radius: 2px;
+            }
+
+            .subscribe-form button {
+                border-radius: 2px;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <a href="#" class="logo">MIMMS<span>.</span></a>
+        <ul>
+            <li><a href="#latest">Writing</a></li>
+            <li><a href="#more">Archive</a></li>
+            <li><a href="#subscribe">Subscribe</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-decoration"></div>
+        <p class="hero-overline">A blog by Ezinne</p>
+        <h1>Make It<br><em>Make Sense</em></h1>
+        <p class="hero-description">
+            Thoughts on product, technology, culture, and everything in between —
+            unfiltered, honest, and hopefully useful. Because if it doesn't make sense,
+            what's the point?
+        </p>
+        <div class="hero-cta">
+            <a href="#latest" class="btn-primary">Start Reading</a>
+            <a href="#subscribe" class="btn-ghost">Subscribe</a>
+        </div>
+    </section>
+
+    <!-- DIVIDER -->
+    <div class="section-divider"><hr></div>
+
+    <!-- LATEST POSTS -->
+    <section class="latest" id="latest">
+        <div class="section-header">
+            <h2>Latest Thinking</h2>
+            <a href="#">View All &rarr;</a>
+        </div>
+
+        <div class="post-grid">
+            <a href="#" class="post-card featured">
+                <span class="post-tag">Product</span>
+                <h3>Your Roadmap Is Not a Strategy (And That's a Problem)</h3>
+                <p class="post-excerpt">
+                    I've sat in hundreds of roadmap reviews. Most of them are feature
+                    wishlists dressed up as strategy. There's a difference between knowing
+                    what you're building and knowing why you're building it — and most teams
+                    confuse the two. Here's how I think about the gap, and what to do about it.
+                </p>
+                <div class="post-meta">
+                    <span>Feb 28, 2026</span>
+                    <span class="read-time">8 min read</span>
+                </div>
+            </a>
+
+            <a href="#" class="post-card">
+                <span class="post-tag">Culture</span>
+                <h3>The Myth of "Bringing Your Whole Self to Work"</h3>
+                <p class="post-excerpt">
+                    We keep saying it, but do we actually mean it? What happens when your
+                    whole self doesn't fit neatly into the corporate mold?
+                </p>
+                <div class="post-meta">
+                    <span>Feb 21, 2026</span>
+                    <span class="read-time">5 min read</span>
+                </div>
+            </a>
+
+            <a href="#" class="post-card">
+                <span class="post-tag">Technology</span>
+                <h3>AI Won't Replace You — But Someone Using It Will</h3>
+                <p class="post-excerpt">
+                    The real disruption isn't the technology itself. It's the mindset shift
+                    that separates those who adapt from those who get left behind.
+                </p>
+                <div class="post-meta">
+                    <span>Feb 14, 2026</span>
+                    <span class="read-time">6 min read</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- MORE POSTS -->
+    <section class="more-posts" id="more">
+        <div class="section-header">
+            <h2>From the Archive</h2>
+        </div>
+
+        <a href="#" class="post-list-item">
+            <span class="post-number">01</span>
+            <h4>Stop Asking for Permission to Lead</h4>
+            <span class="post-list-date">Jan 30, 2026</span>
+        </a>
+        <a href="#" class="post-list-item">
+            <span class="post-number">02</span>
+            <h4>Why Every PM Should Spend a Week in Support</h4>
+            <span class="post-list-date">Jan 18, 2026</span>
+        </a>
+        <a href="#" class="post-list-item">
+            <span class="post-number">03</span>
+            <h4>The Uncomfortable Truth About "Data-Driven" Decisions</h4>
+            <span class="post-list-date">Jan 5, 2026</span>
+        </a>
+        <a href="#" class="post-list-item">
+            <span class="post-number">04</span>
+            <h4>Navigating Tech as a First-Gen Nigerian American</h4>
+            <span class="post-list-date">Dec 22, 2025</span>
+        </a>
+    </section>
+
+    <!-- SUBSCRIBE -->
+    <section class="subscribe" id="subscribe">
+        <div class="subscribe-inner">
+            <div class="subscribe-text">
+                <h3>Don't miss a thought.</h3>
+                <p>New essays on product, culture, and making sense of it all. No spam, ever.</p>
+            </div>
+            <form class="subscribe-form" onsubmit="handleSubscribe(event)">
+                <input type="email" placeholder="your@email.com" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-left">Make It Make Sense<span>.</span></div>
+        <div class="footer-right">
+            <a href="#">Twitter</a>
+            <a href="#">LinkedIn</a>
+            <a href="https://github.com/ezinneudezue">GitHub</a>
+            <span>&copy; 2026</span>
+        </div>
+    </footer>
+
+    <script>
+        // Nav scroll effect
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Scroll reveal for cards and list items
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -40px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    // Stagger the animation based on element position
+                    const siblings = Array.from(entry.target.parentElement.children);
+                    const idx = siblings.indexOf(entry.target);
+                    entry.target.style.transitionDelay = `${idx * 0.12}s`;
+                    entry.target.classList.add('reveal');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.post-card, .post-list-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Subscribe handler
+        function handleSubscribe(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const input = e.target.querySelector('input');
+            btn.textContent = 'Got it!';
+            btn.style.background = '#2D6A4F';
+            btn.style.borderColor = '#2D6A4F';
+            input.value = '';
+            setTimeout(() => {
+                btn.textContent = 'Subscribe';
+                btn.style.background = '';
+                btn.style.borderColor = '';
+            }, 3000);
+        }
+    </script>
+
+</body>
+</html>
